@@ -1,0 +1,6 @@
+# 豆瓣净化 | Quantumult X
+# 清空首页推荐、搜索发现、热榜与搜索框推荐词
+# 保留关注动态、搜索历史、正常搜索和联想
+^https:\/\/frodo\.douban\.com\/api\/v2\/(?:elendil\/recommend_feed|search\/(?:found_words|hots))(?:\?|$) url script-response-body https://raw.githubusercontent.com/tsuyoshi727/config/main/QuantumultX/douban-clean.js
+
+hostname = frodo.douban.com
