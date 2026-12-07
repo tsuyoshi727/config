@@ -1,6 +1,6 @@
 # 小红书搜索净化 | Quantumult X
-# 与 Surge Map Local 等效：直接返回 HTTP 200 JSON。
-^https:\/\/(?:edith|so|www|rec)\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/hot_list(?:\?|$) url script-echo-response https://raw.githubusercontent.com/tsuyoshi727/config/main/QuantumultX/xhs-search-clean.js?v=3
-^https:\/\/(?:edith|so|www|rec)\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/trending(?:\?|$) url script-echo-response https://raw.githubusercontent.com/tsuyoshi727/config/main/QuantumultX/xhs-search-clean.js?v=3
-
+# 原生 JSON 重写，无需额外脚本或文件。
 hostname = edith.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, rec.xiaohongshu.com
+
+^https://(?:edith|so|www|rec)\.xiaohongshu\.com/api/sns/v\d+/search/hot_list(?:\?|$) url jsonjq-response-body 'if (.data | type) == "object" then .data.items = [] else . end'
+^https://(?:edith|so|www|rec)\.xiaohongshu\.com/api/sns/v\d+/search/trending(?:\?|$) url jsonjq-response-body '{"code":0,"success":true,"data":{}}'
