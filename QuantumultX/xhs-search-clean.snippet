@@ -1,0 +1,5 @@
+# 小红书搜索净化 | Quantumult X
+# 屏蔽热搜排行榜及猜你想搜，保留正常搜索和搜索历史。
+^https://(?:edith|so|www|rec)\.xiaohongshu\.com/api/sns/v\d+/search/(?:hot_list|trending)(?:\?|$) url script-echo-response https://raw.githubusercontent.com/tsuyoshi727/config/main/QuantumultX/xhs-search-clean.js
+
+hostname = edith.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, rec.xiaohongshu.com
